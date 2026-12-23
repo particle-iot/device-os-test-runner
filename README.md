@@ -123,6 +123,8 @@ By default, all messages are logged. Use `--device-log-level` to change the defa
 device-os-test run boron --device-log=always --device-log-level=warn --device-log-filter=ncp.at=all,comm.coap=info
 ```
 
+Devices keep their logs in RAM until the logs are read by the runner. If some of the output is lost, increase the size of the buffer (in KB) with `--device-log-buffer-size`. The default size is 8 KB on Gen 3 and 256 KB on Gen 4.
+
 The logs are read from the device over USB while the tests are running. This requires a test application that supports it, and is disabled by default.
 
 - `-v` To diagnose errors, enable verbose logging by providing the runner with a `-v` argument in the command line.
