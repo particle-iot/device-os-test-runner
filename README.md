@@ -117,6 +117,12 @@ To get the logs of the devices for failed tests, pass `--device-log=always`, or 
 device-os-test run boron --suite-retries=2 --device-log=retry
 ```
 
+By default, all messages are logged. Use `--device-log-level` to change the default level and `--device-log-filter` to set the levels of individual categories:
+
+```sh
+device-os-test run boron --device-log=always --device-log-level=warn --device-log-filter=ncp.at=all,comm.coap=info
+```
+
 The logs are read from the device over USB while the tests are running. This requires a test application that supports it, and is disabled by default.
 
 - `-v` To diagnose errors, enable verbose logging by providing the runner with a `-v` argument in the command line.
