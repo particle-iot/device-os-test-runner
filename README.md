@@ -111,6 +111,14 @@ To automatically rerun flaky suites before moving on, pass `--suite-retries=N`:
 device-os-test run boron --suite-retries=2
 ```
 
+To get the logs of the devices for failed tests, pass `--device-log=always`, or `--device-log=retry` to only collect the logs when a failed suite is retried:
+
+```sh
+device-os-test run boron --suite-retries=2 --device-log=retry
+```
+
+The logs are read from the device over USB while the tests are running. This requires a test application that supports it, and is disabled by default.
+
 - `-v` To diagnose errors, enable verbose logging by providing the runner with a `-v` argument in the command line.
 - `run` tells the device-os-test to start running tests. All other arguments following that command are interpreted as test filters. A filter can be a directory name or a tag.
 - `build` can be used to clean build the specified tests.
