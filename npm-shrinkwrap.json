@@ -12,7 +12,7 @@
         "@particle/device-constants": "^4.2.1",
         "@particle/device-os-flash-util": "^0.17.1",
         "@particle/device-os-protobuf": "4.0.2",
-        "addr2line": "^0.0.6",
+        "addr2line": "^0.0.7",
         "chai": "^4.3.6",
         "chalk": "^5.6.2",
         "convict": "^6.2.4",
@@ -3387,9 +3387,9 @@
       }
     },
     "node_modules/addr2line": {
-      "version": "0.0.6",
-      "resolved": "https://registry.npmjs.org/addr2line/-/addr2line-0.0.6.tgz",
-      "integrity": "sha512-rG3mqHmosCah3+R0eR+ld+ioUio/pWrzarGOOJNUL/SukZjKhwiUE8FC8IWrU868Lw2xhWbCmfEJ19DvLeyMag==",
+      "version": "0.0.7",
+      "resolved": "https://registry.npmjs.org/addr2line/-/addr2line-0.0.7.tgz",
+      "integrity": "sha512-06co5ThuHqGDgwlzT1AYf7IiRaq6dcfqmcwspoDdCI95cfxR8MMmIbKdRygPyPFCZmzLNQShF7eaDSgFQJA44g==",
       "license": "Apache-2.0",
       "dependencies": {
         "elfy": "^0.1.0"
