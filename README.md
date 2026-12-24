@@ -125,6 +125,19 @@ device-os-test run boron --device-log=always --device-log-level=warn --device-lo
 
 Devices keep their logs in RAM until the logs are read by the runner. If some of the output is lost, increase the size of the buffer (in KB) with `--device-log-buffer-size`. The default size is 8 KB on Gen 3 and 256 KB on Gen 4.
 
+To also save the logs of all tests, passed or failed, to files, pass `--device-log-dir`:
+
+```sh
+device-os-test run boron --suite-retries=2 --device-log=always --device-log-dir=/tmp/device-logs
+```
+
+Each suite, attempt and device gets its own file, e.g. `/tmp/device-logs/communication/events_new/attempt-1_my-boron.log`. The files are updated while the tests are running, and existing files are appended to. Lines starting with `===` are added by the runner and show when each test started and ended, and when the device was reset, flashed, or detached from USB:
+
+```sh
+tail -f /tmp/device-logs/communication/events_new/attempt-1_my-boron.log
+grep -r '^===' /tmp/device-logs
+```
+
 The logs are read from the device over USB while the tests are running. This requires a test application that supports it, and is disabled by default.
 
 - `-v` To diagnose errors, enable verbose logging by providing the runner with a `-v` argument in the command line.
