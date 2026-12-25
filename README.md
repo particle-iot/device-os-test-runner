@@ -140,13 +140,12 @@ grep -r '^===' /tmp/device-logs
 
 The logs are read from the device over USB while the tests are running. This requires a test application that supports it, and is disabled by default.
 
-If a test can't have the runner sending USB requests to the device, it can pause reading of the log. The log is resumed when the test ends, or earlier with `device.resumeDeviceLog()`:
+If a test suite can't have the runner reading the log over USB, it can pause reading of the log. The log is resumed when the test suite ends, or earlier with `device.resumeDeviceLog()`:
 
 ```js
-test('my_test', async function() {
+before(async function() {
 	const device = this.particle.devices[0];
 	await device.pauseDeviceLog();
-	// ...
 });
 ```
 
